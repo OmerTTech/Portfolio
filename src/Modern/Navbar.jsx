@@ -64,7 +64,7 @@ const Navbar = () => {
               <img
                 src={profile}
                 alt=""
-                className="relative h-full w-full rounded-full [filter:hue-rotate(38deg)_saturate(1.6)_brightness(1.05)] shadow-[0_0_6px_rgba(139,92,246,0.3)]"
+                className="relative h-full w-full rounded-full mx-logo-hue shadow-[0_0_6px_rgba(139,92,246,0.3)]"
               />
             </span>
             <span className="mx-display ml-[3px] text-[21px] font-semibold tracking-[0.12em] text-white">

@@ -149,3 +149,16 @@
 .mx-story-scroll { scrollbar-width: thin; scrollbar-color: rgba(139,92,246,.5) transparent; }
 .mx-story-scroll::-webkit-scrollbar { width: 4px; background: transparent; }
 .mx-story-scroll::-webkit-scrollbar-thumb { background: rgba(139,92,246,.5); border-radius: 4px; }
+
+/* Logo photo follows the "TTech" gradient colours. .mx-gradient-text slides
+   its 300%-wide gradient 2 full periods in 8s, so each point of the text cycles
+   violet -> indigo -> cyan -> pink every 4s. The photo uses the same 4s cycle
+   (base photo is blue, so these rotations land on those colours), in step with
+   the first "T" next to it. */
+.mx-logo-hue { animation: mx-logo-hue 4s linear infinite; }
+@keyframes mx-logo-hue {
+  0%, 100% { filter: hue-rotate(25deg) saturate(1.6) brightness(1.05); }
+  25%      { filter: hue-rotate(4deg) saturate(1.6) brightness(1.05); }
+  50%      { filter: hue-rotate(-42deg) saturate(1.7) brightness(1.08); }
+  75%      { filter: hue-rotate(62deg) saturate(1.5) brightness(1.08); }
+}
