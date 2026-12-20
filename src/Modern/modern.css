@@ -1,0 +1,151 @@
+/* Modern public site styles (dark, animated). Tailwind utilities are used in JSX;
+   this file holds the custom effects. */
+
+.mx-root {
+  --bg: #05060f;
+  --bg-2: #0a0c1d;
+  --card: rgba(255, 255, 255, 0.035);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: #e8eaf6;
+  --muted: #9aa0c3;
+  --violet: #8b5cf6;
+  --indigo: #6366f1;
+  --cyan: #22d3ee;
+  --pink: #ec4899;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: clip;
+  position: relative;
+}
+.mx-root ::selection { background: rgba(139, 92, 246, 0.45); color: #fff; }
+.mx-display { font-family: "Space Grotesk", "Inter", sans-serif; letter-spacing: -0.03em; }
+
+/* ---------- Background layers ---------- */
+.mx-aurora {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.mx-aurora span {
+  position: absolute; border-radius: 9999px; will-change: transform;
+}
+.mx-aurora span:nth-child(1) { width: 70vw; height: 70vw; left: -25vw; top: -30vw; background: radial-gradient(circle, rgba(139,92,246,0.42), transparent 65%); animation: mx-float-a 22s ease-in-out infinite; }
+.mx-aurora span:nth-child(2) { width: 60vw; height: 60vw; right: -22vw; top: 0; background: radial-gradient(circle, rgba(34,211,238,0.22), transparent 65%); animation: mx-float-b 26s ease-in-out infinite; }
+.mx-aurora span:nth-child(3) { width: 55vw; height: 55vw; left: 20vw; bottom: -30vw; background: radial-gradient(circle, rgba(236,72,153,0.2), transparent 65%); animation: mx-float-c 30s ease-in-out infinite; }
+@keyframes mx-float-a { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(12vw, 10vh) scale(1.15); } }
+@keyframes mx-float-b { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-14vw, 18vh) scale(0.9); } }
+@keyframes mx-float-c { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-10vw, -14vh) scale(1.2); } }
+
+.mx-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+.mx-cursor-glow {
+  position: fixed; left: 0; top: 0; width: 520px; height: 520px; border-radius: 9999px;
+  pointer-events: none; z-index: 1;
+  margin: -260px 0 0 -260px;
+  background: radial-gradient(circle, rgba(139,92,246,0.085) 0%, rgba(139,92,246,0.065) 25%, rgba(99,102,241,0.035) 45%, transparent 68%);
+}
+
+/* ---------- Text effects ---------- */
+.mx-gradient-text {
+  background: linear-gradient(90deg, #c4b5fd, #818cf8, #22d3ee, #f0abfc, #c4b5fd);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: mx-shine 8s linear infinite;
+}
+@keyframes mx-shine { to { background-position: 300% 0; } }
+
+/* ---------- Glass cards ---------- */
+.mx-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  position: relative;
+}
+.mx-spotlight { position: relative; overflow: hidden; isolation: isolate; }
+.mx-spotlight::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(139,92,246,0.18), transparent 45%);
+}
+.mx-spotlight:hover::before { opacity: 1; }
+.mx-spotlight::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(167,139,250,0.7), transparent 50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .4s;
+}
+.mx-spotlight:hover::after { opacity: 1; }
+
+/* Animated gradient border */
+.mx-border-anim { position: relative; border-radius: 28px; padding: 1.5px; overflow: hidden; }
+.mx-border-anim::before {
+  content: ""; position: absolute; inset: -150%;
+  background: conic-gradient(from 0deg, transparent 0 60%, var(--violet), var(--cyan), var(--pink), transparent 85%);
+  animation: mx-spin 6s linear infinite;
+}
+.mx-border-anim > * { position: relative; border-radius: 27px; }
+@keyframes mx-spin { to { transform: rotate(360deg); } }
+
+/* Photo ring */
+.mx-ring { position: relative; border-radius: 9999px; padding: 4px; }
+.mx-ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: conic-gradient(from 0deg, var(--violet), var(--cyan), var(--pink), var(--violet));
+  animation: mx-spin 8s linear infinite;
+}
+.mx-ring::after {
+  content: ""; position: absolute; inset: -30px; border-radius: inherit; z-index: -1;
+  background: conic-gradient(from 0deg, var(--violet), var(--cyan), var(--pink), var(--violet));
+  background: radial-gradient(circle, rgba(139,92,246,0.45), rgba(34,211,238,0.15) 50%, transparent 70%);
+}
+
+/* Buttons */
+.mx-btn-primary {
+  position: relative; display: inline-flex; align-items: center; gap: .6rem;
+  padding: .95rem 1.6rem; border-radius: 9999px; font-weight: 600; color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--indigo) 50%, #0ea5e9);
+  background-size: 200% 200%; animation: mx-btn 6s ease infinite;
+  box-shadow: 0 10px 40px -10px rgba(139,92,246,.7), inset 0 1px 0 rgba(255,255,255,.25);
+  transition: box-shadow .3s, transform .3s;
+}
+.mx-btn-primary:hover { box-shadow: 0 14px 50px -8px rgba(139,92,246,.95), inset 0 1px 0 rgba(255,255,255,.3); }
+@keyframes mx-btn { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.mx-btn-ghost {
+  display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.6rem; border-radius: 9999px;
+  font-weight: 600; color: var(--text); border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04); transition: background .3s, border-color .3s;
+}
+.mx-btn-ghost:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.28); }
+
+/* Marquee */
+.mx-marquee { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); overflow: hidden; }
+.mx-marquee-track { display: flex; width: max-content; gap: 1rem; animation: mx-marquee 32s linear infinite; will-change: transform; }
+.mx-marquee:hover .mx-marquee-track { animation-play-state: paused; }
+@keyframes mx-marquee { to { transform: translateX(-50%); } }
+
+/* Pulse dot */
+.mx-pulse { position: relative; width: 8px; height: 8px; border-radius: 9999px; background: #34d399; }
+.mx-pulse::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #34d399; animation: mx-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes mx-ping { 75%,100% { transform: scale(2.6); opacity: 0; } }
+
+/* Inputs */
+.mx-input {
+  width: 100%; padding: 1rem 1.1rem; border-radius: 16px; color: var(--text);
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+  outline: none; transition: border-color .25s, box-shadow .25s, background .25s;
+}
+.mx-input::placeholder { color: #6b7095; }
+.mx-input:focus { border-color: rgba(139,92,246,.7); background: rgba(139,92,246,.06); box-shadow: 0 0 0 4px rgba(139,92,246,.15); }
+
+.mx-scrollbar-hide::-webkit-scrollbar { display: none; }
+
+
+/* Story text keeps a fixed card height; long text scrolls inside */
+.mx-story-scroll { scrollbar-width: thin; scrollbar-color: rgba(139,92,246,.5) transparent; }
+.mx-story-scroll::-webkit-scrollbar { width: 4px; background: transparent; }
+.mx-story-scroll::-webkit-scrollbar-thumb { background: rgba(139,92,246,.5); border-radius: 4px; }

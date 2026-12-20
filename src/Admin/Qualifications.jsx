@@ -40,6 +40,7 @@ const Qualifications = () => {
         title: { az: fullQualf?.title?.az || "", en: fullQualf?.title?.en || "" },
         company: { az: fullQualf?.company?.az || "", en: fullQualf?.company?.en || "" },
         years: fullQualf?.years || "",
+        order: fullQualf?.order ?? 0,
         category: fullQualf?.category || "education"
       });
     } else {
@@ -138,7 +139,8 @@ const Qualifications = () => {
           <TextField fullWidth label="Başlıq (EN)" margin="dense" value={formData.title.en} onChange={(e) => setFormData({ ...formData, title: { ...formData.title, en: e.target.value } })} />
           <TextField fullWidth label="Şirkət (AZ)" margin="dense" value={formData.company.az} onChange={(e) => setFormData({ ...formData, company: { ...formData.company, az: e.target.value } })} />
           <TextField fullWidth label="Şirkət (EN)" margin="dense" value={formData.company.en} onChange={(e) => setFormData({ ...formData, company: { ...formData.company, en: e.target.value } })} />
-          <TextField fullWidth label="İllər" margin="dense" value={formData.years} onChange={(e) => setFormData({ ...formData, years: e.target.value })} />
+          <TextField fullWidth label="İllər (məs. 09.2025 - Present)" margin="dense" value={formData.years} onChange={(e) => setFormData({ ...formData, years: e.target.value })} />
+          <TextField fullWidth label="Sıra (kiçik rəqəm yuxarıda)" type="number" margin="dense" value={formData.order ?? 0} onChange={(e) => setFormData({ ...formData, order: Number(e.target.value) })} />
           <FormControl fullWidth margin="dense">
             <InputLabel>Kateqoriya</InputLabel>
             <Select value={formData.category} label="Kateqoriya" onChange={(e) => setFormData({ ...formData, category: e.target.value })}>

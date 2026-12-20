@@ -14,6 +14,13 @@ const Qualification = () => {
   const t = translations[lang];
 
   useEffect(() => {
+    // Show local data right away; the backend (Render) can take a while to wake up.
+    setQualfData(
+      (QualfManuelDatas[activeTab] || []).map((item) => ({
+        ...item,
+        years: item.years?.replace(/Present/gi, lang === "az" ? "Hal-hazırda" : "Present"),
+      }))
+    );
     const fetchQualfData = async () => {
       try {
         const response = await API.qualf.getAll();
@@ -28,12 +35,7 @@ const Qualification = () => {
           years: item.years?.replace(/Present/gi, lang === "az" ? "Hal-hazırda" : "Present"),
         }));
 
-        console.log("Current lang:", lang);
-        console.log("API data:", allData);
-        console.log("Transformed data:", transformedData);
-        
         if (!transformedData || transformedData.length === 0) {
-          console.warn("API'den veri gelmedi. Manuel veriye geçiliyor.");
           const manualData = (QualfManuelDatas[activeTab] || []).map(item => ({
             ...item,
             years: item.years?.replace(/Present/gi, lang === "az" ? "Hal-hazırda" : "Present"),
@@ -43,10 +45,7 @@ const Qualification = () => {
           setQualfData(transformedData);
         }
       } catch (error) {
-        console.error(
-          "Nitelik verisi çekilirken hata oluştu. Manuel veriye geçiliyor:",
-          error
-        );
+        console.error("Qualification fetch error:", error);
         const manualData = (QualfManuelDatas[activeTab] || []).map(item => ({
           ...item,
           years: item.years?.replace(/Present/gi, lang === "az" ? "Hal-hazırda" : "Present"),

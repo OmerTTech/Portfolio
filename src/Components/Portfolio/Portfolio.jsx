@@ -4,36 +4,56 @@ import Button from "@mui/material/Button";
 import { API } from "../../Services/Api.js";
 import { useSelector } from "react-redux";
 import translations from "../../Utils/translations";
+import portfolioProjects from "./PortfolioData.jsx";
+import { FaGithub } from "react-icons/fa";
+
+const localize = (value, lang) =>
+  typeof value === "string" ? value : value?.[lang] || value?.en || "";
+
+const normalizeTitle = (title) => localize(title, "en").trim().toLowerCase();
 
 const Portfolio = () => {
-  const [projects, setProjects] = useState([]);
+  // Local projects render instantly; backend projects are merged in when they arrive.
+  const [rawProjects, setRawProjects] = useState(portfolioProjects);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [selectedFilters, setSelectedFilters] = useState(["all"]);
-  const [loading, setLoading] = useState(true);
   const lang = useSelector((state) => state.language.lang);
   const t = translations[lang];
 
   useEffect(() => {
+    let cancelled = false;
     const fetchProjects = async () => {
       try {
         const response = await API.portfolio.getAll();
-        const allProjects = response.data;
-        
-        const transformedProjects = allProjects.map(project => ({
-          ...project,
-          title: project.title?.[lang] || project.title?.en || "",
-          text: project.text?.[lang] || project.text?.en || "",
-        }));
-        
-        setProjects(transformedProjects);
+        if (cancelled || !Array.isArray(response.data)) return;
+        const known = new Set(portfolioProjects.map((p) => normalizeTitle(p.title)));
+        const extra = response.data
+          .filter((p) => !known.has(normalizeTitle(p.title)))
+          .map((p) => ({
+            ...p,
+            demoLink: p.demoLink?.replace(/^http:\/\//, "https://"),
+          }));
+        if (extra.length) setRawProjects([...portfolioProjects, ...extra]);
       } catch (error) {
         console.error("Portfolio fetch error:", error);
-      } finally {
-        setLoading(false);
       }
     };
     fetchProjects();
-  }, [lang]);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const projects = useMemo(
+    () =>
+      rawProjects.map((project) => ({
+        ...project,
+        title: localize(project.title, lang),
+        text: localize(project.text, lang),
+        demoLabel: project.demoLabel ? localize(project.demoLabel, lang) : "",
+      })),
+    [rawProjects, lang]
+  );
 
   const allTools = useMemo(() => {
     const tools = new Set();
@@ -102,10 +122,6 @@ const Portfolio = () => {
 
   // Şu anki projeyi hazırla
   const currentProject = filteredProjects[currentSlideIndex] || {};
-
-  if (loading) {
-    return <div className="pt-20 text-center">Loading...</div>;
-  }
 
   return (
     <div className="pt-20">
@@ -188,21 +204,38 @@ const Portfolio = () => {
                   ))}
                 </div>
 
-                {currentProject.demoLink && (
-                  <a
-                    href={currentProject.demoLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button
-                      variant="contained"
-                      className="!capitalize !p-3 !text-lg !font-[500] !bg-main hover:!bg-dark-hover ease-in-out duration-300"
-                      endIcon={<FaArrowRight />}
+                <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+                  {currentProject.demoLink && (
+                    <a
+                      href={currentProject.demoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      {t?.portfolio?.demo || "Demo"}
-                    </Button>
-                  </a>
-                )}
+                      <Button
+                        variant="contained"
+                        className="!capitalize !p-3 !text-lg !font-[500] !bg-main hover:!bg-dark-hover ease-in-out duration-300"
+                        endIcon={<FaArrowRight />}
+                      >
+                        {currentProject.demoLabel || t?.portfolio?.demo || "Demo"}
+                      </Button>
+                    </a>
+                  )}
+                  {currentProject.githubLink && (
+                    <a
+                      href={currentProject.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button
+                        variant="outlined"
+                        className="!capitalize !p-3 !text-lg !font-[500] !border-main !text-main dark:!text-light-hover ease-in-out duration-300"
+                        endIcon={<FaGithub />}
+                      >
+                        GitHub
+                      </Button>
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           )}

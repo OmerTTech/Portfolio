@@ -4,15 +4,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omer Tapdiqov | Full Stack Developer</title>
+  <meta name="description"
+    content="Omer Tapdiqov (OmerTTech) - Full Stack Developer from Baku. React, TypeScript, Node.js and Electron projects: Adaptime, All1page, AIT stats and more." />
+  <meta name="author" content="Omer Tapdiqov" />
+  <link rel="canonical" href="https://omertapdiqov.netlify.app/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="theme-color" content="#05060f" />
+
+  <!-- Open Graph (LinkedIn, Facebook, WhatsApp previews) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OmerTTech" />
+  <meta property="og:url" content="https://omertapdiqov.netlify.app/" />
+  <meta property="og:title" content="Omer Tapdiqov | Full Stack Developer" />
+  <meta property="og:description"
+    content="React, TypeScript, Node.js and Electron projects. See my portfolio and get in touch." />
+  <meta property="og:image" content="https://omertapdiqov.netlify.app/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Omer Tapdiqov | Full Stack Developer" />
+  <meta name="twitter:description"
+    content="React, TypeScript, Node.js and Electron projects. See my portfolio and get in touch." />
+  <meta name="twitter:image" content="https://omertapdiqov.netlify.app/og-image.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Space+Grotesk:wght@400..700&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
     rel="stylesheet">
-  <title>Portfolio</title>
+  <!-- Wake the Render backend early so admin data is ready sooner -->
+  <link rel="preconnect" href="https://portfoliobackend-bkaz.onrender.com" crossorigin>
 </head>
 
 <body>
+  <!-- Netlify Forms: static copy of the contact form so Netlify detects it at deploy time -->
+  <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" />
+    <input type="email" name="email" />
+    <input type="text" name="project" />
+    <textarea name="message"></textarea>
+    <input name="bot-field" />
+  </form>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

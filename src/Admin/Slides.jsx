@@ -3,6 +3,7 @@ import { Box, Paper, Typography, Table, TableBody, TableCell, TableContainer, Ta
 import { UilEdit, UilTrash } from "@iconscout/react-unicons";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { ImageInput } from "./adminShared";
 
 const Slides = () => {
   const [slides, setSlides] = useState([]);
@@ -34,11 +35,12 @@ const Slides = () => {
       setFormData({
         title: { az: fullSlide?.title?.az || "", en: fullSlide?.title?.en || "" },
         text: { az: fullSlide?.text?.az || "", en: fullSlide?.text?.en || "" },
-        image: fullSlide?.image || ""
+        image: fullSlide?.image || "",
+        order: fullSlide?.order ?? 0
       });
     } else {
       setEditId(null);
-      setFormData({ title: { az: "", en: "" }, text: { az: "", en: "" }, image: "" });
+      setFormData({ title: { az: "", en: "" }, text: { az: "", en: "" }, image: "", order: allSlides.length });
     }
     setOpen(true);
   };
@@ -72,7 +74,10 @@ const Slides = () => {
   return (
     <Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", mb: 3 }}>
-        <Typography variant="h4">Slaytlar</Typography>
+        <Box>
+          <Typography variant="h4">Slaytlar (Hekayəm)</Typography>
+          <Typography variant="body2" color="text.secondary">Şəkil boş qalsa, saytdakı standart foto göstərilir.</Typography>
+        </Box>
         <FormControl size="small" sx={{ minWidth: 120 }}>
           <InputLabel>Dil</InputLabel>
           <Select value={lang} label="Dil" onChange={(e) => setLang(e.target.value)}>
@@ -87,6 +92,7 @@ const Slides = () => {
           <TableHead>
             <TableRow sx={{ bgcolor: "#1a1a2e" }}>
               <TableCell sx={{ color: "white" }}>Şəkil</TableCell>
+              <TableCell sx={{ color: "white" }}>Sıra</TableCell>
               <TableCell sx={{ color: "white" }}>Başlıq</TableCell>
               <TableCell sx={{ color: "white" }}>Mətn</TableCell>
               <TableCell sx={{ color: "white" }} align="right">Əməliyyatlar</TableCell>
@@ -102,6 +108,7 @@ const Slides = () => {
                     <Box sx={{ width: 50, height: 50, bgcolor: "#ccc", borderRadius: 1 }} />
                   )}
                 </TableCell>
+                <TableCell>{allSlides.find((s) => s._id === slide._id)?.order ?? 0}</TableCell>
                 <TableCell>{slide.title}</TableCell>
                 <TableCell>{slide.text?.substring(0, 50)}...</TableCell>
                 <TableCell align="right">
@@ -117,7 +124,8 @@ const Slides = () => {
       <Dialog open={open} onClose={() => setOpen(false)} maxWidth="sm" fullWidth>
         <DialogTitle>{editId ? "Slaytı yenilə" : "Yeni Slayt"}</DialogTitle>
         <DialogContent>
-          <TextField fullWidth label="Şəkil URL" margin="dense" value={formData.image} onChange={(e) => setFormData({ ...formData, image: e.target.value })} />
+          <ImageInput value={formData.image} onChange={(image) => setFormData({ ...formData, image })} />
+          <TextField fullWidth label="Sıra (kiçik rəqəm əvvəl göstərilir)" type="number" margin="dense" value={formData.order ?? 0} onChange={(e) => setFormData({ ...formData, order: Number(e.target.value) })} />
           <TextField fullWidth label="Başlıq (AZ)" margin="dense" value={formData.title.az} onChange={(e) => setFormData({ ...formData, title: { ...formData.title, az: e.target.value } })} />
           <TextField fullWidth label="Başlıq (EN)" margin="dense" value={formData.title.en} onChange={(e) => setFormData({ ...formData, title: { ...formData.title, en: e.target.value } })} />
           <TextField fullWidth label="Mətn (AZ)" margin="dense" multiline rows={3} value={formData.text.az} onChange={(e) => setFormData({ ...formData, text: { ...formData.text, az: e.target.value } })} />

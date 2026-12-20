@@ -39,10 +39,26 @@ const ContactMe = () => {
       .required(lang === "az" ? "Mesaj boş qala bilməz" : "Message field cannot be left blank"),
   });
 
-  const onSubmit = (values, { resetForm }) => {
-    console.log("Form verileri:", values);
-    toast.success(lang === "az" ? "Mesaj göndərildi!" : "Message sent successfully!");
-    resetForm();
+  // Messages are delivered through Netlify Forms (the "contact" form is
+  // registered by the hidden static form in index.html).
+  const onSubmit = async (values, { resetForm }) => {
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ "form-name": "contact", ...values }).toString(),
+      });
+      if (!response.ok) throw new Error(`Form submit failed: ${response.status}`);
+      toast.success(lang === "az" ? "Mesaj göndərildi!" : "Message sent successfully!");
+      resetForm();
+    } catch (error) {
+      console.error(error);
+      toast.error(
+        lang === "az"
+          ? `Mesaj göndərilmədi. Zəhmət olmasa ${MyEmail} ünvanına yazın.`
+          : `Message could not be sent. Please email ${MyEmail}.`
+      );
+    }
   };
 
   return (

@@ -5,10 +5,10 @@ import { useNavigate, Outlet } from "react-router";
 
 const menuItems = [
   { text: "Dashboard", icon: <UilEstate />, path: "/admin/dashboard" },
-  { text: "Slaytlar", icon: <UilPresentation />, path: "/admin/dashboard/slides" },
+  { text: "Sayt məzmunu", icon: <UilPresentation />, path: "/admin/dashboard/site" },
+  { text: "Slaytlar (Hekayə)", icon: <UilPresentation />, path: "/admin/dashboard/slides" },
   { text: "Portfolyo", icon: <UilBriefcaseAlt />, path: "/admin/dashboard/portfolio" },
-  { text: "Nitelikler", icon: <UilBriefcaseAlt />, path: "/admin/dashboard/qualifications" },
-  { text: "İletişim", icon: <UilUserLocation />, path: "/admin/dashboard/contact" },
+  { text: "Nitelikler (İş/Təhsil)", icon: <UilBriefcaseAlt />, path: "/admin/dashboard/qualifications" },
   { text: "Mesajlar", icon: <UilCommentAltMessage />, path: "/admin/dashboard/messages" },
 ];
 
@@ -39,6 +39,9 @@ const AdminLayout = () => {
           <Typography variant="h6" sx={{ color: "white", fontWeight: "bold" }}>
             Admin Panel
           </Typography>
+          <Button size="small" href="/" target="_blank" sx={{ ml: "auto", color: "#a5b4fc" }}>
+            Sayt ↗
+          </Button>
         </Toolbar>
         <Box sx={{ overflow: "auto" }}>
           <List>

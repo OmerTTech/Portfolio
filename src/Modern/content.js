@@ -1,0 +1,196 @@
+// All text for the modern public site, EN / AZ.
+export const content = {
+  en: {
+    nav: { home: "Home", about: "About", work: "Work", journey: "Journey", contact: "Contact" },
+    hero: {
+      badge: "Available for new projects",
+      hi: "Hi, I'm",
+      name: "Omer Tapdiqov",
+      roles: ["Full Stack Developer", "Frontend Developer", "React Developer", "Prompt Engineer"],
+      lead: "Full stack developer building fast, polished web & desktop apps with React, TypeScript, Node.js and Electron, and putting AI to work through smart prompt engineering.",
+      ctaWork: "See my work",
+      ctaContact: "Let's talk",
+      scroll: "Scroll",
+      location: "Baku, Azerbaijan",
+    },
+    stats: [
+      { value: 4, suffix: "+", label: "Shipped projects" },
+      { value: 3, suffix: "+", label: "Years in ICT" },
+      { value: 3, suffix: "", label: "Languages (EN · TR · AZ)" },
+      { value: 15, suffix: "+", label: "Technologies" },
+    ],
+    about: {
+      eyebrow: "About me",
+      title: "Turning ideas into",
+      titleAccent: "living interfaces",
+      intro:
+        "I'm a Full Stack Developer from Baku who loves the details: clean code, fast apps and products that feel good to use. From student dashboards to multi-account desktop apps, I like building things people actually use every day.",
+      cv: "Download CV",
+      storyTitle: "My story",
+      focusTitle: "Currently focused on",
+      focus: ["React 19 & TypeScript", "Node.js / Express & MongoDB", "Electron desktop apps", "Prompt engineering & AI tools"],
+    },
+    work: {
+      eyebrow: "Selected work",
+      title: "Projects I'm",
+      titleAccent: "proud of",
+      all: "All",
+      demo: "Live demo",
+      code: "Source",
+      empty: "No projects for this filter.",
+    },
+    journey: {
+      eyebrow: "Journey",
+      title: "Experience &",
+      titleAccent: "education",
+      work: "Work",
+      education: "Education",
+      present: "Present",
+    },
+    cta: {
+      title: "Have a project in mind?",
+      text: "I'd love to hear about it. Let's build something fast, beautiful and memorable together.",
+      button: "Start a conversation",
+    },
+    contact: {
+      eyebrow: "Contact",
+      title: "Let's",
+      titleAccent: "work together",
+      call: "Call me",
+      email: "Email",
+      location: "Location",
+      locationValue: "Baku, Azerbaijan",
+      name: "Your name",
+      emailField: "Your email",
+      subject: "Subject",
+      message: "Tell me about your project...",
+      send: "Send message",
+      sending: "Sending...",
+      sent: "Message sent! I'll get back to you soon.",
+      failed: "Message could not be sent. Please email",
+      required: "Please fill in every field.",
+      invalidEmail: "Please enter a valid email.",
+    },
+    footer: { rights: "All rights reserved.", built: "Designed & built by Omer Tapdiqov" },
+  },
+  az: {
+    nav: { home: "Ana səhifə", about: "Haqqımda", work: "Layihələr", journey: "Yol", contact: "Əlaqə" },
+    hero: {
+      badge: "Yeni layihələr üçün açığam",
+      hi: "Salam, mən",
+      name: "Ömər Tapdıqov",
+      roles: ["Full Stack Developer", "Frontend Developer", "React Developer", "Prompt Engineer"],
+      lead: "React, TypeScript, Node.js və Electron ilə sürətli, səliqəli veb və masaüstü tətbiqlər qururam, ağıllı prompt mühəndisliyi ilə AI-ı işə qoşuram.",
+      ctaWork: "İşlərimə bax",
+      ctaContact: "Danışaq",
+      scroll: "Aşağı",
+      location: "Bakı, Azərbaycan",
+    },
+    stats: [
+      { value: 4, suffix: "+", label: "Hazır layihə" },
+      { value: 3, suffix: "+", label: "İl İKT sahəsində" },
+      { value: 3, suffix: "", label: "Dil (EN · TR · AZ)" },
+      { value: 15, suffix: "+", label: "Texnologiya" },
+    ],
+    about: {
+      eyebrow: "Haqqımda",
+      title: "İdeyaları",
+      titleAccent: "canlı interfeyslərə çevirirəm",
+      intro:
+        "Bakıdan olan, detalları sevən Full Stack Developerəm: təmiz kod, sürətli tətbiqlər və istifadəsi xoş olan məhsullar. Tələbə panellərindən çox hesablı masaüstü tətbiqlərə qədər, insanların hər gün istifadə etdiyi şeylər qurmağı sevirəm.",
+      cv: "CV yüklə",
+      storyTitle: "Hekayəm",
+      focusTitle: "Hazırda fokusum",
+      focus: ["React 19 və TypeScript", "Node.js / Express və MongoDB", "Electron masaüstü tətbiqləri", "Prompt mühəndisliyi və AI alətləri"],
+    },
+    work: {
+      eyebrow: "Seçilmiş işlər",
+      title: "Fəxr etdiyim",
+      titleAccent: "layihələr",
+      all: "Hamısı",
+      demo: "Canlı demo",
+      code: "Kod",
+      empty: "Bu filtr üçün layihə yoxdur.",
+    },
+    journey: {
+      eyebrow: "Yol",
+      title: "Təcrübə və",
+      titleAccent: "təhsil",
+      work: "İş",
+      education: "Təhsil",
+      present: "Hal-hazırda",
+    },
+    cta: {
+      title: "Ağlınızda bir layihə var?",
+      text: "Eşitmək istərdim. Gəlin birlikdə sürətli, gözəl və yadda qalan bir şey quraq.",
+      button: "Söhbətə başla",
+    },
+    contact: {
+      eyebrow: "Əlaqə",
+      title: "Gəlin",
+      titleAccent: "birlikdə işləyək",
+      call: "Zəng et",
+      email: "Email",
+      location: "Məkan",
+      locationValue: "Bakı, Azərbaycan",
+      name: "Adınız",
+      emailField: "Email ünvanınız",
+      subject: "Mövzu",
+      message: "Layihəniz haqqında yazın...",
+      send: "Mesajı göndər",
+      sending: "Göndərilir...",
+      sent: "Mesaj göndərildi! Tezliklə cavab verəcəyəm.",
+      failed: "Mesaj göndərilmədi. Zəhmət olmasa yazın:",
+      required: "Zəhmət olmasa bütün xanaları doldurun.",
+      invalidEmail: "Düzgün email daxil edin.",
+    },
+    footer: { rights: "Bütün hüquqlar qorunur.", built: "Dizayn və kod: Ömər Tapdıqov" },
+  },
+};
+
+export const timeline = {
+  work: [
+    {
+      title: { en: "Leader of ICT Interns", az: "İKT Təcrübəçilərinin Lideri" },
+      place: { en: "ATL Academy", az: "ATL Akademiya" },
+      years: "09.2024 – 06.2025",
+    },
+    {
+      title: { en: "ICT Intern", az: "İKT Təcrübəçi" },
+      place: { en: "ATL Academy", az: "ATL Akademiya" },
+      years: "01.2023 – 06.2024",
+    },
+  ],
+  education: [
+    {
+      title: { en: "Bachelor's degree, IT", az: "Bakalavr, İT" },
+      place: { en: "Baku Business University", az: "Bakı Biznes Universiteti" },
+      years: "09.2025 – {present}",
+    },
+    {
+      title: { en: "Frontend Development Course", az: "Frontend Proqramlaşdırma Kursu" },
+      place: { en: "ATL Academy", az: "ATL Akademiya" },
+      years: "12.2023 – 01.2025",
+    },
+    {
+      title: { en: "ICT German DUAL Program", az: "İKT Alman DUAL Proqramı" },
+      place: { en: "Bsiivec", az: "Bsiivec" },
+      years: "09.2022 – 06.2025",
+    },
+  ],
+};
+
+// Names shown in the moving tech band (icons are matched by name).
+export const techList = [
+  "React", "TypeScript", "JavaScript", "Redux Toolkit", "Node.js", "Express", "Electron", "MongoDB",
+  "Tailwind", "Material UI", "Sass", "Firebase", "HTML5", "CSS3", "Vite", "Git",
+];
+
+export const socials = {
+  linkedin: "https://www.linkedin.com/in/Omerttech",
+  github: "https://github.com/OmerTTech",
+  instagram: "https://www.instagram.com/omerttech/",
+  email: "omer.tapdiqov@gmail.com",
+  phone: "+994 70 554 42 55",
+  phoneLink: "tel:+994705544255",
+};
