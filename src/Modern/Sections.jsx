@@ -7,12 +7,15 @@ import {
 import {
   SiReact, SiTypescript, SiJavascript, SiRedux, SiNodedotjs, SiExpress, SiHtml5, SiCss3,
   SiSass, SiTailwindcss, SiMui, SiFirebase, SiElectron, SiMongodb, SiGit, SiVite,
+  SiNextdotjs, SiPython, SiPostgresql, SiDocker, SiFigma, SiGithub, SiSupabase, SiPrisma,
+  SiVercel, SiNetlify, SiOpenai, SiClaude, SiBootstrap, SiJquery, SiAxios, SiReactrouter,
+  SiMysql, SiPostman, SiNpm, SiJsonwebtokens, SiGooglegemini, SiReactquery, SiCplusplus, SiPhp,
 } from "react-icons/si";
 import toast from "react-hot-toast";
 import { timeline } from "./content";
 import { useSite } from "./siteContent";
 import { Reveal, SectionHeading, SpotlightCard, Magnetic, CountUp, Tilt, scrollToId, ease } from "./ui";
-import { slidesData } from "../Components/AboutMe/slidesData";
+import { story } from "./story";
 import portfolioProjects from "../Components/Portfolio/PortfolioData.jsx";
 import { API } from "../Services/Api.js";
 import CV from "../Assets/CV/OmerTTech_CV_EN.pdf";
@@ -38,6 +41,19 @@ const techIcons = {
   tailwind: [SiTailwindcss, "#38bdf8"], tailwindcss: [SiTailwindcss, "#38bdf8"], "material ui": [SiMui, "#007fff"], mui: [SiMui, "#007fff"],
   sass: [SiSass, "#cc6699"], firebase: [SiFirebase, "#ffca28"], html: [SiHtml5, "#e34f26"], html5: [SiHtml5, "#e34f26"],
   css: [SiCss3, "#1572b6"], css3: [SiCss3, "#1572b6"], vite: [SiVite, "#bd34fe"], git: [SiGit, "#f05032"],
+  next: [SiNextdotjs, "#ffffff"], nextjs: [SiNextdotjs, "#ffffff"], python: [SiPython, "#3776ab"],
+  postgresql: [SiPostgresql, "#4169e1"], postgres: [SiPostgresql, "#4169e1"], docker: [SiDocker, "#2496ed"],
+  figma: [SiFigma, "#f24e1e"], github: [SiGithub, "#ffffff"], supabase: [SiSupabase, "#3ecf8e"], prisma: [SiPrisma, "#ffffff"],
+  vercel: [SiVercel, "#ffffff"], netlify: [SiNetlify, "#00c7b7"], openai: [SiOpenai, "#ffffff"], chatgpt: [SiOpenai, "#ffffff"],
+  claude: [SiClaude, "#d97757"], bootstrap: [SiBootstrap, "#7952b3"], jquery: [SiJquery, "#0769ad"], axios: [SiAxios, "#5a29e4"],
+  reactrouter: [SiReactrouter, "#ca4245"], mysql: [SiMysql, "#4479a1"], postman: [SiPostman, "#ff6c37"], npm: [SiNpm, "#cb3837"],
+  jwt: [SiJsonwebtokens, "#ffffff"], gemini: [SiGooglegemini, "#8e75b2"], reactquery: [SiReactquery, "#ff4154"],
+  tanstackquery: [SiReactquery, "#ff4154"], "c++": [SiCplusplus, "#00599c"], cpp: [SiCplusplus, "#00599c"], php: [SiPhp, "#777bb4"],
+};
+// "Next.js", "NextJS", "next js" -> "nextjs": also try the name without spaces, dots and dashes.
+const findTechIcon = (name) => {
+  const k = name.trim().toLowerCase();
+  return techIcons[k] || techIcons[k.replace(/[\s.\-_]/g, "")] || techIcons[k.replace(/[\s.\-_]/g, "").replace(/js$/, "")] || [];
 };
 
 export const TechMarquee = () => {
@@ -50,7 +66,7 @@ export const TechMarquee = () => {
       <div className="mx-marquee">
         <div className="mx-marquee-track">
           {loop.map((name, i) => {
-            const [Icon, color] = techIcons[name.trim().toLowerCase()] || [];
+            const [Icon, color] = findTechIcon(name);
             return (
               <div key={i} className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] px-6 py-4">
                 {Icon ? <Icon style={{ color }} className="text-2xl" /> : <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-violet-400 to-cyan-300" />}
@@ -78,14 +94,20 @@ export const About = () => {
       .then((res) => Array.isArray(res.data) && setApiSlides(res.data))
       .catch((e) => console.error("Slides fetch error:", e));
   }, []);
-  // Slides saved in the admin panel win; otherwise the built-in story is shown.
-  const slides = apiSlides.length
+  // After "import" in the admin panel the database slides are shown;
+  // otherwise the built-in 2026 story.
+  const slides = shared.storyFromApi && apiSlides.length
     ? apiSlides.map((s, k) => ({
         title: localize(s.title, lang),
         text: localize(s.text, lang),
         image: s.image || storyImages[k % storyImages.length],
       }))
-    : (slidesData[lang] || slidesData.en).map((s, k) => ({ ...s, image: storyImages[k % storyImages.length] }));
+    : story.map((s) => ({
+        title: localize(s.title, lang),
+        text: localize(s.text, lang),
+        image: storyImages[s.img % storyImages.length],
+        link: s.link ? { url: s.link.url, label: localize(s.link.label, lang) } : null,
+      }));
   const current = slides[Math.min(i, slides.length - 1)] || { title: "", text: "", image: "" };
 
   useEffect(() => {
@@ -186,7 +208,12 @@ export const About = () => {
                       transition={{ duration: 0.5, ease }}
                     >
                       <h3 className="mx-display text-2xl font-semibold text-white sm:text-3xl">{current.title}</h3>
-                      <div className="mt-4 whitespace-pre-line leading-relaxed text-slate-400 [&_a]:!text-violet-300 [&_a:hover]:!text-cyan-300">{current.text}</div>
+                      <div className="mt-4 whitespace-pre-line leading-relaxed text-slate-400">{current.text}</div>
+                      {current.link && (
+                        <a href={current.link.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium !text-violet-300 transition hover:!text-cyan-300">
+                          {current.link.label} <FiArrowUpRight />
+                        </a>
+                      )}
                     </motion.div>
                   </AnimatePresence>
                 </div>

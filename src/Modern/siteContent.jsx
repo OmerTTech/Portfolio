@@ -9,7 +9,7 @@ import { content, socials, techList } from "./content";
 export const defaultSite = {
   en: content.en,
   az: content.az,
-  shared: { socials, tech: techList, cvUrl: "", projectsFromApi: false },
+  shared: { socials, tech: techList, cvUrl: "", projectsFromApi: false, storyFromApi: false },
 };
 
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);

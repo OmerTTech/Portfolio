@@ -3,7 +3,10 @@ import { Box, Paper, Typography, Table, TableBody, TableCell, TableContainer, Ta
 import { UilEdit, UilTrash } from "@iconscout/react-unicons";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { ImageInput } from "./adminShared";
+import { ImageInput, API_BASE } from "./adminShared";
+import { story } from "../Modern/story";
+
+const storyPhotos = ["ATL_Intern", "Mezun", "FED_Diploma", "Microphone_alman", "Demoday_Project", "Future_software_dev"];
 
 const Slides = () => {
   const [slides, setSlides] = useState([]);
@@ -71,6 +74,32 @@ const Slides = () => {
     }
   };
 
+  // Replaces the slides in the database with the built-in 2026 story and
+  // makes the site show database slides from now on.
+  const importStory = async () => {
+    if (!window.confirm("Bazadakı bütün slaytlar silinib yerinə yeni 2026 hekayəsi yazılsın?")) return;
+    try {
+      const existing = (await axios.get(`${API_BASE}/api/admin/slides`)).data;
+      for (const s of existing) await axios.delete(`${API_BASE}/api/admin/slides/${s._id}`);
+      for (const [k, s] of story.entries()) {
+        const linkText = (l) => (s.link ? `\n\n${s.link.label[l]}: ${s.link.url}` : "");
+        await axios.post(`${API_BASE}/api/admin/slides`, {
+          title: s.title,
+          text: { en: s.text.en + linkText("en"), az: s.text.az + linkText("az") },
+          image: `/story/${storyPhotos[s.img]}.jpg`,
+          order: k,
+        });
+      }
+      const site = (await axios.get(`${API_BASE}/api/admin/site`)).data || {};
+      await axios.put(`${API_BASE}/api/admin/site`, { ...site, shared: { ...(site.shared || {}), storyFromApi: true } });
+      toast.success("Yeni hekayə bazaya yazıldı");
+      fetchSlides();
+      fetchAllSlides();
+    } catch {
+      toast.error("İdxal alınmadı");
+    }
+  };
+
   return (
     <Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", mb: 3 }}>
@@ -86,7 +115,10 @@ const Slides = () => {
           </Select>
         </FormControl>
       </Box>
-      <Button variant="contained" sx={{ mb: 2 }} onClick={() => handleOpen()}>+ Yeni Slayt</Button>
+      <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
+        <Button variant="contained" onClick={() => handleOpen()}>+ Yeni Slayt</Button>
+        <Button variant="outlined" onClick={importStory}>Standart hekayəni idxal et (2026)</Button>
+      </Box>
       <TableContainer component={Paper}>
         <Table>
           <TableHead>
