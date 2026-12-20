@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { TypeAnimation } from "react-type-animation";
 import { FiArrowRight, FiArrowDown, FiGithub, FiLinkedin, FiInstagram, FiMapPin } from "react-icons/fi";
@@ -19,10 +19,15 @@ const Hero = () => {
   const t = site.hero;
   const socials = shared.socials;
   const roleSequence = (t.roles || []).filter(Boolean).flatMap((r) => [r, 1800]);
-  const { scrollY } = useScroll();
-  const yText = useTransform(scrollY, [0, 600], [0, 120]);
-  const yPhoto = useTransform(scrollY, [0, 600], [0, -60]);
-  const fade = useTransform(scrollY, [0, 500], [1, 0]);
+  // Scroll effects follow the hero's own height, not fixed pixels: on phones the
+  // hero is much taller (photo above the text), so a fixed 500px fade hid the
+  // name and buttons before they were even read.
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const yText = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const yPhoto = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const fade = useTransform(scrollYProgress, [0, 0.6, 0.95], [1, 1, 0]);
+  const fadeHint = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
 
   const item = (i) => ({
     initial: { opacity: 0, y: 30 },
@@ -31,7 +36,7 @@ const Hero = () => {
   });
 
   return (
-    <section id="home" className="relative flex min-h-[100svh] items-center px-5 pb-20 pt-32 sm:px-8">
+    <section ref={heroRef} id="home" className="relative flex min-h-[100svh] items-center px-5 pb-20 pt-32 sm:px-8">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
         <motion.div style={{ y: yText, opacity: fade }} className="order-2 lg:order-1">
           <motion.div {...item(0)} className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-4 py-2 text-sm text-emerald-200">
@@ -125,7 +130,7 @@ const Hero = () => {
 
       <motion.button
         onClick={() => scrollToId("about")}
-        style={{ opacity: fade }}
+        style={{ opacity: fadeHint }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8 }}
